@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptown Filings · January tenant notices, handled</title>
+<link rel="canonical" href="https://uptownfilings.com/">
+<meta name="description" content="Window guard and lead paint notices for small Upper Manhattan buildings, mailed, tracked and followed up for one flat fee.">
+<style>
+  :root {
+    --paper: #faf6f0;
+    --card: #ffffff;
+    --ink: #1f1a17;
+    --muted: #5c524b;
+    --line: #e4dbcf;
+    --brick: #9a3b26;
+    --brick-dark: #7a2d1c;
+    --sage: #e8efe6;
+    --sage-ink: #2f4a2c;
+    --amber: #fbf0db;
+    --amber-ink: #6b4a0e;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--sans); }
+  a { color: var(--brick); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+  header.top { border-bottom: 1px solid var(--line); background: var(--paper); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { font: 600 22px/1 var(--serif); letter-spacing: .2px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .mark svg { flex: none; }
+  .top-cta { font-size: 16px; font-weight: 600; text-decoration: none; padding: 10px 16px; border: 1.5px solid var(--brick); border-radius: 8px; color: var(--brick); }
+
+  .hero { padding: 64px 0 40px; }
+  .eyebrow { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brick); margin: 0 0 14px; }
+  h1 { font: 600 clamp(34px, 5.4vw, 54px)/1.08 var(--serif); margin: 0 0 18px; max-width: 18ch; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 40ch; margin: 0 0 28px; }
+  .btn { display: inline-block; background: var(--brick); color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; border: 0; border-radius: 8px; padding: 15px 22px; cursor: pointer; }
+  .btn:hover { background: var(--brick-dark); }
+  .btn.secondary { background: transparent; color: var(--brick); border: 1.5px solid var(--brick); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .deadline { margin-top: 30px; display: inline-flex; gap: 10px; align-items: baseline; background: var(--amber); color: var(--amber-ink); padding: 10px 14px; border-radius: 8px; font-size: 16px; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font: 600 30px/1.2 var(--serif); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 26px; max-width: 56ch; }
+
+  /* Building check */
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  input, select, textarea { width: 100%; font: 18px/1.3 var(--sans); padding: 12px 14px; border: 1.5px solid #cfc4b6; border-radius: 8px; background: #fff; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(154,59,38,.25); border-color: var(--brick); }
+  .grow { flex: 1 1 280px; }
+  .boro { flex: 0 1 180px; }
+  .check .btn { flex: 0 0 auto; align-self: flex-end; }
+  #result { margin-top: 22px; display: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+  .fact { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+  .fact .k { font-size: 14px; color: var(--muted); }
+  .fact .v { font: 600 20px/1.3 var(--serif); }
+  .pill { display: inline-block; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .ok { background: var(--sage); color: var(--sage-ink); }
+  .warn { background: var(--amber); color: var(--amber-ink); }
+  .fine { font-size: 14px; color: var(--muted); }
+  .msg { padding: 12px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); }
+
+  /* Steps and lists */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: s; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; counter-increment: s; }
+  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brick); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .steps h3 { font: 600 20px/1.3 var(--serif); margin: 0 0 6px; }
+  .steps p { margin: 0; color: var(--muted); }
+  .cal { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cal th, .cal td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cal th { width: 34%; font-weight: 600; white-space: nowrap; }
+  .cal tr:last-child th, .cal tr:last-child td { border-bottom: 0; }
+  .cal td { color: var(--muted); }
+  .included { columns: 2 280px; column-gap: 32px; padding-left: 20px; margin: 18px 0 0; }
+  .included li { margin-bottom: 8px; break-inside: avoid; }
+
+  .offer { background: var(--ink); color: #fff; border-radius: 14px; padding: 30px; }
+  .offer h2 { color: #fff; }
+  .offer p { color: #e8e1d8; max-width: 58ch; }
+
+  /* Contact form */
+  form .row > div { flex: 1 1 260px; }
+  form .field { margin-bottom: 14px; }
+  #sent { display: none; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 46px; font-size: 15px; color: var(--muted); }
+  footer strong { color: var(--ink); }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">
+      <!-- stoop mark: three steps -->
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 26h24v-6H18v-6h-8V8H2z" fill="#9a3b26"/></svg>
+      Uptown Filings
+    </a>
+    <a class="top-cta" href="#contact">Talk to us</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">For owners of 3–20 unit buildings · Harlem · Washington Heights · Inwood</p>
+    <h1>Your January tenant notices, handled.</h1>
+    <p class="lede">Every tenant in your building needs the annual window guard notice between Jan 1 and Jan 15. We mail them, track the replies and handle the follow-up, for one flat fee. No management contract.</p>
+    <div class="actions">
+      <a class="btn" href="#check">Check my building</a>
+      <a class="btn secondary" href="#contact">Book a 15-minute call</a>
+    </div>
+    <div class="deadline"><strong>Founding rate</strong> for the first 10 owners who sign up by Dec 19.</div>
+  </div>
+
+  <section id="check">
+    <div class="wrap">
+      <h2>Check your building</h2>
+      <p class="sub">We'll pull your building's public HPD record: size, registration status and which January notices apply.</p>
+      <div class="check">
+        <form id="lookup" class="row" autocomplete="on">
+          <div class="grow">
+            <label for="addr">Building address</label>
+            <input id="addr" name="addr" placeholder="e.g. 211 West 111th Street" required>
+          </div>
+          <div class="boro">
+            <label for="boro">Borough</label>
+            <select id="boro" name="boro">
+              <option value="1" selected>Manhattan</option>
+              <option value="2">Bronx</option>
+              <option value="3">Brooklyn</option>
+              <option value="4">Queens</option>
+              <option value="5">Staten Island</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Look it up</button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">You stay the owner of record. We run the paperwork calendar.</p>
+      <ol class="steps">
+        <li><h3>Free building review</h3><p>We check your public HPD record and flag anything expired or missing.</p></li>
+        <li><h3>Hand it off</h3><p>Send us your tenant list and past filings. One-year agreement, flat fee.</p></li>
+        <li><h3>We run the calendar</h3><p>We mail, track and follow up on every notice, and confirm with you after each deadline.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The January calendar</h2>
+      <p class="sub">The window guard notice is required for every building with three or more apartments. Buildings built before 1960 also need the lead paint notice.</p>
+      <table class="cal">
+        <tr><th>Jan 1 – Jan 15</th><td>We mail the annual notice to every apartment by first-class mail and keep proof of delivery.</td></tr>
+        <tr><th>By Feb 15</th><td>Tenants return the form. We log every reply and nudge the ones who haven't answered.</td></tr>
+        <tr><th>Feb 16 – Mar 1</th><td>Units with no reply need a follow-up inspection. We schedule it with your super or a contractor.</td></tr>
+        <tr><th>By Mar 1</th><td>We notify the Health Department about any units we still couldn't reach, as the rules require.</td></tr>
+      </table>
+      <ul class="included">
+        <li>Notices printed and mailed to every unit</li>
+        <li>Reply tracking and follow-up</li>
+        <li>Inspection scheduling for non-responders</li>
+        <li>Health Department notification</li>
+        <li>Records kept for your files</li>
+        <li>Reminders for your other annual filings</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <h2>Founding rate</h2>
+        <p>We're taking on 10 founding buildings for this January's notices. Sign up by Dec 19 to lock in the founding rate for the full year. We need your tenant list by Dec 29 to mail on time.</p>
+        <a class="btn" href="#contact">Claim a founding spot</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Talk to us</h2>
+      <p class="sub">Tell us about your building and we'll call you back within one business day.</p>
+      <form id="contactForm">
+        <div class="row">
+          <div class="field"><label for="c_name">Your name</label><input id="c_name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c_phone">Phone</label><input id="c_phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="c_email">Email</label><input id="c_email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="c_units">Apartments in the building</label><input id="c_units" name="units" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="c_bldg">Building address</label><input id="c_bldg" name="building"></div>
+        <div class="field"><label for="c_note">Best time to reach you, or anything else</label><textarea id="c_note" name="note" rows="3"></textarea></div>
+        <input type="hidden" name="building_id" id="c_bid">
+        <input type="hidden" name="source" id="c_src">
+        <label class="sr" for="c_hp">Leave blank</label><input class="sr" id="c_hp" name="_gotcha" tabindex="-1" autocomplete="off">
+        <button class="btn" type="submit" id="c_send">Send</button>
+        <p id="c_err" class="msg" style="display:none"></p>
+        <p class="fine">Prefer email? <a href="mailto:hello@uptownfilings.com">hello@uptownfilings.com</a></p>
+      </form>
+      <div id="sent" class="msg"><strong>Thanks, we got it.</strong> We'll be in touch within one business day.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Are you part of HPD or the City?</summary><p>No. Uptown Filings is an independent service. We handle the paperwork the City requires; we are not affiliated with HPD, the Health Department or the City of New York.</p></details>
+      <details><summary>Do you need access to my tenants' apartments?</summary><p>No. Notices go by mail. If a follow-up inspection is needed, your super or a contractor you approve does it; we schedule and document it.</p></details>
+      <details><summary>Is this legal advice?</summary><p>No. We provide administrative help with required notices and filings. You remain the owner of record and responsible for repairs and installations such as window guards.</p></details>
+      <details><summary>Do you collect rent or manage the building?</summary><p>No. We don't collect rent, show apartments or negotiate leases. We only run the compliance paperwork.</p></details>
+      <details><summary>What does it cost?</summary><p>One flat fee per building per year, based on size. We'll give you an exact price on a short call; founding clients lock in a lower rate.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Uptown Filings</strong> · Run by LJ, an Uptown neighbor · <a href="mailto:hello@uptownfilings.com">hello@uptownfilings.com</a></p>
+    <!-- TODO: add your virtual-mailbox street address here (required in cold emails anyway) -->
+    <p>Independent service. Not affiliated with HPD, the NYC Health Department or the City of New York. Building data comes from NYC Open Data and can lag HPD's live records by a few weeks.</p>
+  </div>
+</footer>
+
+<script>
+/* ---- Settings -------------------------------------------------------------
+   FORMSPREE_ID: the code at the end of your Formspree form URL
+   (formspree.io/f/xabcdwxy -> "xabcdwxy"). Submissions then arrive in your inbox
+   and the visitor sees a thank-you message. Left empty (or if Formspree is down),
+   the form falls back to opening a pre-filled email to CONTACT_EMAIL. */
+const FORMSPREE_ID = "xbgonkrk";
+const FORM_ENDPOINT = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : "";
+const CONTACT_EMAIL = "hello@uptownfilings.com";
+/* CF_ANALYTICS_TOKEN: free Cloudflare Web Analytics token (works on GitHub Pages; no DNS
+   changes). Visits to /card/ are postcard QR scans; visits to / are everyone else. */
+const CF_ANALYTICS_TOKEN = "";
+const API = "https://data.cityofnewyork.us/resource/";
+/* -------------------------------------------------------------------------- */
+
+if (CF_ANALYTICS_TOKEN) {
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+  document.head.appendChild(s);
+}
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+$("#c_src").value = params.get("src") || ((params.get("b") || location.pathname.startsWith("/card")) ? "postcard" : "web");
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function title(s) { return String(s || "").toLowerCase().replace(/\b\w/g, c => c.toUpperCase()); }
+function fmtDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso.slice(0, 10) + "T12:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+async function get(dataset, query) {
+  const r = await fetch(API + dataset + ".json?" + new URLSearchParams(query));
+  if (!r.ok) throw new Error("lookup failed");
+  return r.json();
+}
+
+/* Turn "211 W. 111th St" into house number + HPD-style street tokens */
+function parseAddress(raw) {
+  const s = raw.toUpperCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+  const m = s.match(/^(\d+[A-Z]?(?:-\d+)?)\s+(.*)$/);
+  if (!m) return null;
+  const words = m[2].split(" ").map(w => {
+    w = w.replace(/^(\d+)(ST|ND|RD|TH)$/, "$1");
+    return ({ W: "WEST", E: "EAST", N: "NORTH", S: "SOUTH", ST: "STREET", STR: "STREET",
+              AVE: "AVENUE", AV: "AVENUE", BLVD: "BOULEVARD", PL: "PLACE", DR: "DRIVE",
+              RD: "ROAD", PKWY: "PARKWAY", TER: "TERRACE" })[w] || w;
+  }).filter(w => !["APT", "UNIT", "NY", "NEW", "YORK"].includes(w));
+  return { house: m[1], street: words.join(" ") };
+}
+
+async function findByAddress(raw, boro) {
+  const a = parseAddress(raw);
+  if (!a) return [];
+  // Search on the most distinctive word: a street number or name, not "WEST" or "STREET"
+  const generic = ["WEST", "EAST", "NORTH", "SOUTH", "STREET", "AVENUE", "BOULEVARD", "PLACE",
+                   "DRIVE", "ROAD", "PARKWAY", "TERRACE", "SAINT", "ST"];
+  const toksAll = a.street.split(" ");
+  const key = toksAll.find(t => /^\d+$/.test(t)) ||
+              toksAll.filter(t => !generic.includes(t)).sort((x, y) => y.length - x.length)[0] ||
+              toksAll[0];
+  const rows = await get("kj4p-ruqc", {
+    "$where": `boroid='${boro}' AND housenumber='${a.house.replace(/'/g, "")}' AND upper(streetname) like '%${key.replace(/'/g, "")}%'`,
+    "$limit": 20
+  });
+  // Prefer rows whose street contains every token the owner typed
+  const toks = a.street.split(" ");
+  const full = rows.filter(r => toks.every(t => (r.streetname || "").toUpperCase().includes(t)));
+  return full.length ? full : rows;
+}
+
+async function showBuilding(b) {
+  const regs = await get("tesw-yqqr", { buildingid: b.buildingid, "$order": "registrationenddate DESC", "$limit": 1 });
+  const reg = regs[0];
+  const units = parseInt(b.legalclassa || "0", 10);
+  const address = title(`${b.housenumber} ${b.streetname}`);
+  const end = reg && reg.registrationenddate;
+  const current = end && new Date(end) >= new Date();
+  const hpdLink = `https://hpdonline.nyc.gov/hpdonline/building/${encodeURIComponent(b.buildingid)}`;
+
+  const regHtml = !reg
+    ? `<span class="pill warn">No registration found</span>`
+    : current
+      ? `<span class="pill ok">Current through ${fmtDate(end)}</span>`
+      : `<span class="pill warn">Ended ${fmtDate(end)}</span>`;
+
+  const notice = units >= 3
+    ? "Window guard notice to every apartment, Jan 1–15. Lead paint notice too if the building is pre-1960."
+    : "Under 3 apartments: the annual window guard notice is recommended, not required.";
+
+  $("#result").innerHTML = `
+    <h3 style="font:600 22px/1.3 var(--serif);margin:0">${esc(address)}</h3>
+    <div class="facts">
+      <div class="fact"><div class="k">Apartments (legal)</div><div class="v">${units || "Unknown"}</div></div>
+      <div class="fact"><div class="k">HPD registration</div><div class="v">${regHtml}</div></div>
+      <div class="fact"><div class="k">January notices</div><div class="v" style="font-size:16px;font-family:var(--sans);font-weight:500">${notice}</div></div>
+    </div>
+    ${reg && !current ? `<p class="msg">Buildings without a valid registration can't file the annual bedbug report (due Dec 31). Public data can lag a few weeks, so confirm on <a href="${hpdLink}" target="_blank" rel="noopener">HPD Online</a>.</p>` : ""}
+    <p><a class="btn" href="#contact">Get help with this building</a></p>
+    <p class="fine">From NYC Open Data (HPD). <a href="${hpdLink}" target="_blank" rel="noopener">See the live HPD record</a>.</p>`;
+  $("#result").style.display = "block";
+  $("#c_bldg").value = address;
+  if (units) $("#c_units").value = units;
+  $("#c_bid").value = b.buildingid;
+}
+
+$("#lookup").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const out = $("#result");
+  out.style.display = "block";
+  out.innerHTML = `<p class="fine">Looking up the HPD record…</p>`;
+  try {
+    const rows = await findByAddress($("#addr").value, $("#boro").value);
+    if (!rows.length) {
+      out.innerHTML = `<p class="msg">We couldn't find that address in HPD's records. Try the format "211 West 111 Street", or <a href="#contact">send it to us</a> and we'll look it up.</p>`;
+      return;
+    }
+    if (rows.length > 1) {
+      out.innerHTML = `<p>Which building?</p>` + rows.slice(0, 6).map((r, i) =>
+        `<p><button class="btn secondary" type="button" data-i="${i}">${esc(title(r.housenumber + " " + r.streetname))} · ${esc(r.zip || "")}</button></p>`).join("");
+      out.querySelectorAll("button[data-i]").forEach(btn =>
+        btn.addEventListener("click", () => showBuilding(rows[+btn.dataset.i])));
+      return;
+    }
+    await showBuilding(rows[0]);
+  } catch (err) {
+    out.innerHTML = `<p class="msg">The city's data service didn't respond. Please try again, or <a href="#contact">send us the address</a>.</p>`;
+  }
+});
+
+/* Postcard QR links land here as ?b=<HPD building id> */
+(async () => {
+  const bid = params.get("b");
+  if (!bid || !/^\d+$/.test(bid)) return;
+  $("#result").style.display = "block";
+  $("#result").innerHTML = `<p class="fine">Looking up your building's HPD record…</p>`;
+  try {
+    const rows = await get("kj4p-ruqc", { buildingid: bid, "$limit": 1 });
+    if (rows[0]) {
+      $("#addr").value = title(`${rows[0].housenumber} ${rows[0].streetname}`);
+      await showBuilding(rows[0]);
+      document.getElementById("check").scrollIntoView({ behavior: "smooth" });
+    }
+  } catch (_) { /* fall back to the manual lookup */ }
+})();
+
+$("#contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (f._gotcha.value) return; // bot trap (Formspree also checks _gotcha)
+  const data = Object.fromEntries(new FormData(f));
+  delete data._gotcha;
+  const btn = $("#c_send"), err = $("#c_err");
+  if (FORM_ENDPOINT) {
+    btn.disabled = true; btn.textContent = "Sending…"; err.style.display = "none";
+    try {
+      const r = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        // Formspree uses "email" as the reply-to and "_subject" as the subject line
+        body: JSON.stringify({ ...data, _subject: `New lead: ${data.building || data.name}` })
+      });
+      if (r.ok) {
+        f.style.display = "none"; $("#sent").style.display = "block";
+        $("#sent").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const j = await r.json().catch(() => ({}));
+      const why = (j.errors && j.errors.length) ? j.errors.map(x => x.message).join(" ")
+                                                : (j.error || `status ${r.status}`);
+      console.error("Formspree rejected the submission:", r.status, j);
+      err.innerHTML = `Sorry, that didn't go through (${esc(why)}). ` +
+        `Please try again, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+      err.style.display = "block";
+      btn.disabled = false; btn.textContent = "Send";
+      return;
+    } catch (ex) {
+      // Network or browser block: say so instead of silently switching to email
+      console.error("Form submission failed:", ex);
+      err.innerHTML = `Sorry, we couldn't reach the form service (${esc(ex.message || "network error")}). ` +
+        `Please email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+      err.style.display = "block";
+      btn.disabled = false; btn.textContent = "Send";
+      return;
+    }
+  }
+  const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Uptown Filings: " + (data.building || "my building"))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
